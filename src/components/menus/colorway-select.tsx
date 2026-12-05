@@ -19,6 +19,7 @@ const Wrapper = styled.div`
   position: relative;
   display: flex;
   align-items: center;
+  margin-top: 44px;
   pointer-events: auto;
 `;
 
