@@ -22,7 +22,7 @@ export const KeyboardCanvas: React.FC<KeyboardCanvasProps<React.MouseEvent>> = (
   );
   const containerHeight = containerDimensions.height;
   const minPadding = 35;
-  const ratio =
+  const fitRatio =
     Math.min(
       Math.min(
         1,
@@ -37,6 +37,7 @@ export const KeyboardCanvas: React.FC<KeyboardCanvasProps<React.MouseEvent>> = (
           CSSVarObject.keyYSpacing +
           minPadding * 2),
     ) || 1;
+  const ratio = fitRatio * 0.95;
 
   return (
     <div

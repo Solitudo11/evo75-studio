@@ -129,7 +129,7 @@ export const CanvasRouter = () => {
     <>
       <div
         style={{
-          height: 440,
+          height: 396,
           width: '100%',
           top: 0,
           transform: hideCanvasScene
