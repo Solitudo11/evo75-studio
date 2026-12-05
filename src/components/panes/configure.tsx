@@ -27,6 +27,7 @@ import {makeCustomMenus} from './configure-panes/custom/menu-generator';
 import {LayerControl} from './configure-panes/layer-control';
 import {Badge} from './configure-panes/badge';
 import {HostKeyboardLayoutBadge} from './configure-panes/host-keyboard-layout-badge';
+import {ColorwaySelect} from '../menus/colorway-select';
 import {AccentButtonLarge} from '../inputs/accent-button';
 import {useAppSelector} from 'src/store/hooks';
 import {getSelectedDefinition} from 'src/store/definitionsSlice';
@@ -344,6 +345,7 @@ const ConfigureGrid = () => {
           <BadgeRow>
             <HostKeyboardLayoutBadge />
             <Badge />
+            <ColorwaySelect />
           </BadgeRow>
         </div>
       </ConfigureFlexCell>
@@ -368,7 +370,7 @@ const ConfigureGrid = () => {
               ),
             )}
           </MenuContainer>
-          <SidebarFooter>EVO75 Studio v0.3.2 · USB 配置模式</SidebarFooter>
+          <SidebarFooter>EVO75 Studio v0.3.3 · USB 配置模式</SidebarFooter>
         </SidebarCell>
 
         <div style={{gridColumn: 1, width: 0}} />

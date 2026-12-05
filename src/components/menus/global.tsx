@@ -16,7 +16,6 @@ import {CategoryMenuTooltip} from '../inputs/tooltip';
 import {CategoryIconContainer} from '../panes/grid';
 import {ErrorLink, ErrorsPaneConfig} from '../panes/errors';
 import {ExternalLinks} from './external-links';
-import {ColorwaySelect} from './colorway-select';
 import {useTranslation} from 'react-i18next';
 import {LanguageSelect} from './language-select';
 
@@ -177,7 +176,6 @@ export const UnconnectedGlobalMenu = () => {
         <Nav>{Panes}</Nav>
         <RightControls>
           <ErrorLink />
-          <ColorwaySelect />
           <ThemeToggle
             onClick={() => dispatch(toggleThemeMode())}
             title={t('Toggle theme')}

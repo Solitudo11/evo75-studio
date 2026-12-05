@@ -19,6 +19,7 @@ const Wrapper = styled.div`
   position: relative;
   display: flex;
   align-items: center;
+  pointer-events: auto;
 `;
 
 const Trigger = styled.button`
@@ -47,21 +48,22 @@ const Trigger = styled.button`
 `;
 
 const Popover = styled.div<{$show: boolean}>`
-  position: absolute;
-  top: 42px;
-  right: 0;
+  position: fixed;
+  top: 50%;
+  left: 50%;
   z-index: 40;
-  width: 232px;
-  padding: 8px;
+  width: 300px;
+  padding: 10px;
   box-sizing: border-box;
   border: 1px solid var(--ui_border);
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--ui_surface-solid);
   box-shadow: var(--ui_shadow);
   pointer-events: ${(p) => (p.$show ? 'all' : 'none')};
   opacity: ${(p) => (p.$show ? 1 : 0)};
-  transform: translateY(${(p) => (p.$show ? '0' : '-6px')});
+  transform: translate(-50%, calc(-50% + 8px));
   transition: all 0.16s ease;
+  ${(p) => (p.$show ? 'transform: translate(-50%, -50%);' : '')}
 `;
 
 const PopoverTitle = styled.div`
