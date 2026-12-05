@@ -1,91 +1,86 @@
 import React from 'react';
 import Select, {Props} from 'react-select';
 const customStyles = {
-  option: (provided: any, state: any) => {
-    return {
-      ...provided,
-      '&:hover': {
-        backgroundColor: state.isSelected
-          ? 'var(--color_accent)'
-          : 'var(--bg_control)',
-      },
-      ':active': {
-        backgroundColor: 'var(--bg_control)',
-      },
-      background: state.isSelected
-        ? 'var(--color_accent)'
-        : state.isFocused
-        ? 'var(--bg_control)'
-        : 'var(--bg_menu)',
-      color: state.isSelected
-        ? 'var(--color_inside-accent)'
-        : state.isFocused
-        ? 'var(--color_accent)'
-        : 'var(--color_accent)',
-    };
-  },
   container: (provided: any) => ({
     ...provided,
     lineHeight: 'initial',
     flex: 1,
   }),
-  input: (provided: any) => ({
+  control: (provided: any, state: any) => ({
     ...provided,
-    color: 'var(--color_accent)',
-    opacity: 0.5,
-  }),
-  singleValue: (provided: any) => ({
-    ...provided,
-    color: 'var(--color_accent)',
-  }),
-  dropdownIndicator: (provided: any) => ({
-    ...provided,
-    color: 'var(--color_accent)',
-  }),
-  indicatorSeparator: (provided: any) => ({
-    ...provided,
-    backgroundColor: 'var(--color_accent)',
-  }),
-  menuList: (provided: any) => ({
-    ...provided,
-    borderColor: 'var(--color_accent)',
-    backgroundColor: 'var(--bg_menu)',
-  }),
-  placeholder: (provided: any) => ({
-    ...provided,
-    color: 'var(--color_accent)',
+    minHeight: 38,
+    borderRadius: 10,
+    border: `1px solid ${
+      state.isFocused ? 'var(--ui_text)' : 'var(--ui_border)'
+    }`,
+    background: 'var(--ui_control-bg, var(--bg_menu))',
+    boxShadow: state.isFocused ? '0 0 0 3px var(--ui_accent-soft)' : 'none',
+    color: 'var(--ui_text)',
+    overflow: 'hidden',
+    width: state.selectProps.width || 250,
+    transition: 'border-color .15s ease, box-shadow .15s ease',
+    ':hover': {
+      borderColor: 'var(--ui_text)',
+    },
   }),
   valueContainer: (provided: any) => ({
     ...provided,
-    ':active': {
-      backgroundColor: 'var(--bg_control)',
-      borderColor: 'var(--color_accent)',
-    },
-    '&:hover': {
-      borderColor: 'var(--color_accent)',
-    },
-    color: 'var(--color_accent)',
-    background: 'var(--bg_menu)',
+    padding: '2px 10px',
   }),
-  control: (provided: any, state: any) => {
-    const res = {
-      ...provided,
-      boxShadow: 'none',
-      ':active': {
-        backgroundColor: 'transparent',
-        borderColor: 'var(--color_accent)',
-      },
-      '&:hover': {
-        borderColor: 'var(--color_accent)',
-      },
-      color: 'var(--color_accent)',
-      borderColor: '1px solid var(--color_accent)',
-      background: 'var(--bg_menu)',
-      overflow: 'hidden',
-      width: state.selectProps.width || 250,
-    };
-    return res;
-  },
+  singleValue: (provided: any) => ({
+    ...provided,
+    color: 'var(--ui_text)',
+    fontSize: 13,
+  }),
+  placeholder: (provided: any) => ({
+    ...provided,
+    color: 'var(--ui_muted)',
+    fontSize: 13,
+  }),
+  input: (provided: any) => ({
+    ...provided,
+    color: 'var(--ui_text)',
+  }),
+  dropdownIndicator: (provided: any) => ({
+    ...provided,
+    color: 'var(--ui_muted)',
+    padding: '0 8px',
+  }),
+  indicatorSeparator: () => ({display: 'none'}),
+  menu: (provided: any) => ({
+    ...provided,
+    background: 'var(--ui_surface-solid)',
+    border: '1px solid var(--ui_border)',
+    borderRadius: 12,
+    overflow: 'hidden',
+    boxShadow: 'var(--ui_shadow)',
+    marginTop: 6,
+    zIndex: 10,
+  }),
+  menuList: (provided: any) => ({
+    ...provided,
+    background: 'var(--ui_surface-solid)',
+    padding: 4,
+    maxHeight: 260,
+  }),
+  option: (provided: any, state: any) => ({
+    ...provided,
+    borderRadius: 8,
+    padding: '8px 10px',
+    fontSize: 13,
+    cursor: 'pointer',
+    background: state.isSelected
+      ? 'var(--ui_accent)'
+      : state.isFocused
+        ? 'var(--ui_accent-soft)'
+        : 'transparent',
+    color: state.isSelected
+      ? 'var(--ui_accent-contrast)'
+      : 'var(--ui_text)',
+    ':active': {
+      background: 'var(--ui_accent-soft)',
+    },
+  }),
 };
 
 export const AccentSelect: React.FC<Props> = (props) => (

@@ -14,28 +14,29 @@ export const ModalBackground = styled.div`
 `;
 
 export const ModalContainer = styled.div`
-  border: 2px solid var(--color_accent);
+  border: 1px solid var(--ui_border, var(--color_accent));
   min-width: 460px;
   width: max-content;
   max-width: calc(100vw - 40px);
   min-height: 170px;
   gap: 20px;
-  background-color: var(--bg_menu);
-  border-radius: 6px;
+  background-color: var(--ui_surface-solid, var(--bg_menu));
+  border-radius: 20px;
+  box-shadow: var(--ui_shadow, 0 24px 60px rgba(0, 0, 0, 0.3));
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  padding: 20px;
+  padding: 28px;
   box-sizing: border-box;
 `;
 
 export const PromptText = styled.div`
   font-weight: 500;
   user-select: none;
-  color: var(--color_label);
-  font-size: 20px;
-  line-height: 1.4;
+  color: var(--ui_text, var(--color_label));
+  font-size: 15px;
+  line-height: 1.5;
   max-width: calc(100vw - 80px);
   white-space: pre-line;
   text-align: center;

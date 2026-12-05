@@ -34,6 +34,7 @@ type State = {
 const ColorPickerContainer = styled.div`
   display: flex;
   align-items: center;
+  gap: 8px;
 `;
 
 const ColorLens = styled.div`
@@ -71,78 +72,74 @@ const ColorOuter = styled.div`
 
 const ColorThumbnail = styled.div`
   display: inline-block;
-  height: 25px;
-  width: 25px;
-  border-radius: 50%;
-  border: 4px solid var(--border_color_cell);
+  height: 32px;
+  width: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--ui_border, var(--border_color_cell));
+  box-shadow: var(--ui_control-shadow, none);
   cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
   &:hover {
-    opacity: 0.8;
+    transform: translateY(-1px);
+    border-color: var(--ui_text, var(--color_accent));
   }
 `;
 
 const Container = styled.div`
-  border: 4px solid var(--border_color_cell);
+  border: 1px solid var(--ui_border, var(--border_color_cell));
+  border-radius: 10px;
+  overflow: hidden;
   width: 180px;
   height: 180px;
   position: relative;
 `;
 
 const PickerContainer = styled.div`
-  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  z-index: 1;
-  box-shadow: rgba(0, 0, 0, 0.11) 0 1px 1px 1px;
+  gap: 8px;
+  z-index: 3;
   position: absolute;
   transform: translate3d(-205px, 50px, 0);
-
-  &::after {
-    content: '';
-    position: absolute;
-    width: 0px;
-    height: 0px;
-    border: 11px solid var(--border_color_cell);
-    border-top-color: transparent;
-    border-bottom-color: transparent;
-    border-right-color: transparent;
-    right: -22px;
-    top: 66px;
-  }
+  padding: 10px;
+  background: var(--ui_surface-solid, var(--bg_menu));
+  border: 1px solid var(--ui_border, var(--border_color_cell));
+  border-radius: 14px;
+  box-shadow: var(--ui_shadow, 0 12px 30px rgba(0, 0, 0, 0.25));
 `;
 
 const ColorPreview = styled.div`
   width: 180px;
   height: 24px;
-  border: 4px solid var(--border_color_cell);
-  border-bottom: none;
+  border-radius: 8px;
+  border: 1px solid var(--ui_border, var(--border_color_cell));
 `;
 
 const ColorHexContainer = styled.div`
-  border: 4px solid var(--border_color_cell);
-  border-bottom: none;
   width: 180px;
   height: 32px;
   line-height: 32px;
   text-align: center;
-  background: var(--bg_menu);
+  border-radius: 8px;
+  border: 1px solid var(--ui_border, var(--border_color_cell));
+  background: var(--ui_control-bg, var(--bg_menu));
 `;
 
 const ColorHexInput = styled.input`
   text-align: center;
   border: none;
-  color: var(--color_accent);
-  background: var(--bg_menu);
-  font-size: 20px;
-  font-weight: 300;
+  color: var(--ui_text, var(--color_accent));
+  background: transparent;
+  font-family: var(--ui_font);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   padding: 0;
   width: 100%;
   &:focus {
     outline: none;
-    color: var(--color_accent);
-    border-color: var(--color_accent);
   }
 `;
 

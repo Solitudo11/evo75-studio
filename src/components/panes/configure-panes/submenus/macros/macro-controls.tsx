@@ -19,24 +19,28 @@ import styled from 'styled-components';
 import {useTranslation} from 'react-i18next';
 
 const MacroEditControlsContainer = styled.div`
-  background: var(--bg_menu);
+  background: var(--ui_control-bg, var(--bg_menu));
+  border: 1px solid var(--ui_border, transparent);
+  border-radius: 12px;
   display: inline-flex;
   align-items: center;
-  padding: 0 10px;
+  padding: 4px;
+  gap: 2px;
 `;
 const MacroControlGroupContainer = styled.div`
-  border-radius: 2px;
-  border: 1px solid var(--border_color_icon);
+  border-radius: 9px;
+  border: 1px solid var(--ui_border, var(--border_color_icon));
   display: inline-flex;
+  overflow: hidden;
   > button:last-child {
     border: none;
   }
 `;
 const MacroControlGroupDivider = styled.div`
-  background: var(--border_color_icon);
+  background: var(--ui_border, var(--border_color_icon));
   width: 1px;
-  height: 80%;
-  margin: 0 10px;
+  height: 60%;
+  margin: 0 6px;
 `;
 
 export const MacroEditControls: React.FC<{

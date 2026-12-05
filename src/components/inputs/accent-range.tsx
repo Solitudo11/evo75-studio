@@ -24,7 +24,13 @@ const Container = styled.span<{$mode?: number}>`
 `;
 
 const SliderInput = styled.input.attrs({type: 'range'})<any>`
-  accent-color: var(--color_accent);
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ui_track, var(--bg_control));
+  outline: none;
+  cursor: pointer;
   width: ${(props) => {
     switch (props.$mode) {
       case 0:
@@ -38,12 +44,43 @@ const SliderInput = styled.input.attrs({type: 'range'})<any>`
     }
   }};
   flex: none;
+
+  &::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ui_track, var(--bg_control));
+  }
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: var(--ui_surface-solid, #fff);
+    border: 2px solid var(--ui_text, var(--color_accent));
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  }
+  &::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ui_track, var(--bg_control));
+  }
+  &::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--ui_surface-solid, #fff);
+    border: 2px solid var(--ui_text, var(--color_accent));
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  }
 `;
 
 export const RangeValueDisplay = styled.span`
   text-align: right;
-  font-size: 20px;
-  color: var(--color_label_highlighted);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ui_text, var(--color_label_highlighted));
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
   min-width: 40px;
 `;

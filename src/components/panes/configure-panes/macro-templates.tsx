@@ -118,7 +118,7 @@ const IconBadge = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color_inside-accent);
+  color: var(--ui_accent-contrast);
   background: var(--ui_accent);
   flex: 0 0 auto;
 `;
@@ -140,19 +140,25 @@ const SlotButton = styled.button<{$selected: boolean}>`
   min-width: 46px;
   height: 34px;
   padding: 0 12px;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid
-    ${(p) => (p.$selected ? 'var(--color_accent)' : 'var(--border_color_cell)')};
+    ${(p) => (p.$selected ? 'var(--ui_accent)' : 'var(--ui_border)')};
   background: ${(p) =>
-    p.$selected ? 'var(--color_accent)' : 'var(--bg_control)'};
+    p.$selected ? 'var(--ui_accent)' : 'var(--ui_control-bg)'};
+  box-shadow: var(--ui_control-shadow);
   color: ${(p) =>
-    p.$selected ? 'var(--color_inside-accent)' : 'var(--color_label)'};
+    p.$selected ? 'var(--ui_accent-contrast)' : 'var(--ui_text)'};
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  outline: none;
 
   &:hover {
-    border-color: var(--color_accent);
+    border-color: var(--ui_text);
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px var(--ui_accent-soft);
   }
 `;
 
@@ -165,12 +171,15 @@ const CardGrid = styled.div`
 const TemplateCard = styled.button<{$selected: boolean}>`
   text-align: left;
   padding: 14px 16px;
-  border-radius: 12px;
+  border-radius: 14px;
   border: 1px solid
-    ${(p) => (p.$selected ? 'var(--color_accent)' : 'var(--border_color_cell)')};
-  background: ${(p) => (p.$selected ? 'var(--bg_icon)' : 'var(--bg_control)')};
-  color: var(--color_label);
+    ${(p) => (p.$selected ? 'var(--ui_accent)' : 'var(--ui_border)')};
+  background: ${(p) =>
+    p.$selected ? 'var(--ui_accent-soft)' : 'var(--ui_control-bg)'};
+  box-shadow: var(--ui_control-shadow);
+  color: var(--ui_text);
   cursor: pointer;
+  outline: none;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -179,8 +188,12 @@ const TemplateCard = styled.button<{$selected: boolean}>`
     transform 0.15s ease;
 
   &:hover {
-    border-color: var(--color_accent);
+    border-color: var(--ui_text);
     transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px var(--ui_accent-soft);
   }
 `;
 

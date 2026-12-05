@@ -48,32 +48,34 @@ import {getNextKey} from 'src/utils/keyboard-rendering';
 import {useTranslation} from 'react-i18next';
 const KeycodeList = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fill, 64px);
-  grid-auto-rows: 64px;
+  grid-template-columns: repeat(auto-fill, 62px);
+  grid-auto-rows: 62px;
   justify-content: center;
-  grid-gap: 10px;
+  grid-gap: 8px;
 `;
 
 const MenuContainer = styled.div`
-  padding: 15px 20px 20px 10px;
+  padding: 18px 22px 24px 14px;
 `;
 
 const Keycode = styled(Button)<{disabled: boolean}>`
   width: 50px;
   height: 50px;
   line-height: 18px;
-  border-radius: 64px;
   font-size: 14px;
-  border: 4px solid var(--border_color_icon);
-  background: var(--bg_control);
-  color: var(--color_label-highlighted);
+  font-weight: 500;
+  border: 1px solid var(--ui_border);
+  background: var(--ui_control-bg, var(--bg_control));
+  color: var(--ui_text, var(--color_label-highlighted));
   margin: 0;
-  box-shadow: none;
+  box-shadow: var(--ui_control-shadow, none);
   position: relative;
-  border-radius: 10px;
+  border-radius: 12px;
   &:hover {
-    border-color: var(--color_accent);
+    border-color: var(--ui_text);
+    background: var(--ui_control-hover, var(--bg_control));
     transform: translate3d(0, -2px, 0);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
   }
   ${(props: any) => props.disabled && `cursor:not-allowed;filter:opacity(50%);`}
 `;
@@ -87,13 +89,13 @@ const CustomKeycode = styled(Button)`
   width: 50px;
   height: 50px;
   line-height: 18px;
-  border-radius: 10px;
+  border-radius: 12px;
   font-size: 14px;
-  border: 4px solid var(--border_color_icon);
-  background: var(--color_accent);
-  border-color: var(--color_inside_accent);
-  color: var(--color_inside_accent);
+  border: 1px solid var(--ui_accent);
+  background: var(--ui_accent, var(--color_accent));
+  color: var(--ui_accent-contrast, var(--color_inside-accent));
   margin: 0;
+  box-shadow: var(--ui_control-shadow, none);
 `;
 
 const KeycodeContainer = styled.div`
@@ -104,15 +106,16 @@ const KeycodeContainer = styled.div`
 const KeycodeDesc = styled.div`
   position: fixed;
   bottom: 0;
-  background: var(--bg_control);
-  color: var(--color_label-highlighted);
+  background: var(--ui_surface-solid, var(--bg_control));
+  color: var(--ui_muted, var(--color_label-highlighted));
+  border-top: 1px solid var(--ui_border, transparent);
   box-sizing: border-box;
   transition: opacity 0.4s ease-out;
-  height: 25px;
+  height: 30px;
   width: 100%;
-  line-height: 14px;
-  padding: 5px;
-  font-size: 14px;
+  line-height: 18px;
+  padding: 6px 14px;
+  font-size: 13px;
   opacity: 1;
   pointer-events: none;
   &:empty {

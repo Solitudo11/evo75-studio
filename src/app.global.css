@@ -266,6 +266,11 @@ html[data-theme-mode='dark'] {
   --ui_shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
   --ui_glow: rgba(167, 139, 250, 0.22);
   --ui_glow-2: rgba(90, 160, 255, 0.1);
+  --ui_control-bg: rgba(255, 255, 255, 0.065);
+  --ui_control-hover: rgba(255, 255, 255, 0.11);
+  --ui_control-shadow: 0 1px 1px rgba(0, 0, 0, 0.22),
+    0 6px 18px rgba(0, 0, 0, 0.14);
+  --ui_track: rgba(255, 255, 255, 0.24);
 
   --color_label: var(--ui_muted);
   --color_label-highlighted: var(--ui_text);
@@ -300,6 +305,11 @@ html[data-theme-mode='light'] {
   --ui_shadow: 0 24px 60px rgba(40, 45, 60, 0.14);
   --ui_glow: rgba(255, 255, 255, 0.9);
   --ui_glow-2: rgba(180, 190, 210, 0.35);
+  --ui_control-bg: #ffffff;
+  --ui_control-hover: #f6f7f9;
+  --ui_control-shadow: 0 1px 2px rgba(20, 22, 28, 0.05),
+    0 8px 22px rgba(20, 22, 28, 0.06);
+  --ui_track: rgba(20, 22, 28, 0.14);
 
   --color_label: var(--ui_muted);
   --color_label-highlighted: var(--ui_text);

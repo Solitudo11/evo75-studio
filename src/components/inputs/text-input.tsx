@@ -1,24 +1,24 @@
 import styled from 'styled-components';
 
 const TextInput = styled.input`
-  background: none;
-  border: none;
-  border-bottom: 1px solid var(--color_accent);
-  filter: brightness(0.7);
-  color: var(--color_accent);
-  font-size: 1.2rem;
+  background: var(--ui_control-bg, none);
+  border: 1px solid var(--ui_border, var(--color_accent));
+  border-radius: 10px;
+  color: var(--ui_text, var(--color_accent));
+  font-family: var(--ui_font);
+  font-size: 14px;
   margin-bottom: 1.5rem;
-  padding: 0.5rem;
-  transition: all 0.2s ease-out;
+  padding: 10px 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
   &:focus {
-    filter: brightness(1);
-    color: var(--color_accent);
+    border-color: var(--ui_text, var(--color_accent));
+    box-shadow: 0 0 0 3px var(--ui_accent-soft, transparent);
     outline: none;
   }
 
   &::placeholder {
-    color: var(--color_control);
+    color: var(--ui_muted, var(--color_control));
   }
 `;
 

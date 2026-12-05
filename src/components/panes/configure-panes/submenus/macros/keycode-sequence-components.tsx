@@ -24,26 +24,21 @@ const CharacterStreamContainer = styled.div`
 const KeycodeSequenceLabel = styled.div`
   display: inline-flex;
   user-select: none;
-  color: var(--color_button, #717070);
-  padding: 6px 4px;
+  padding: 6px 10px;
   text-overflow: ellipsis;
   min-width: 30px;
-  font-size: 12px;
   text-align: center;
-  border-radius: 4px;
   justify-content: center;
   align-items: center;
-  white-space: pre-wrap;
-  font-size: 16px;
-  border: 2px solid var(--border_color_icon);
-  background: var(--bg_control);
-  color: var(--color_label-highlighted);
-  margin: 0;
-  box-shadow: none;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--ui_border, var(--border_color_icon));
+  background: var(--ui_control-bg, var(--bg_control));
+  color: var(--ui_text, var(--color_label-highlighted));
+  box-shadow: var(--ui_control-shadow, none);
   position: relative;
-  border-radius: 2px;
+  border-radius: 8px;
   white-space: nowrap;
-  position: relative;
   margin: 15px 0px;
 `;
 export const KeycodeDownLabel = styled(KeycodeSequenceLabel)`
@@ -122,18 +117,19 @@ export const NumberInput = styled.input.attrs({
   placeholder: 'XXXXX',
 })`
   appearance: none;
-  background: none;
-  border: none;
-  border-bottom: 1px solid;
-  color: var(--color_label);
-  width: 45px;
+  background: var(--ui_control-bg, none);
+  border: 1px solid var(--ui_border, var(--border_color_icon));
+  border-radius: 8px;
+  padding: 4px 6px;
+  color: var(--ui_text, var(--color_label-highlighted));
+  width: 60px;
   text-align: center;
-  font-family: inherit;
-  font-size: inherit;
-  color: var(--color_label-highlighted);
+  font-family: var(--ui_font);
+  font-size: 13px;
   margin: 0 5px 0 0;
   &:focus {
-    color: var(--color_accent);
+    border-color: var(--ui_text, var(--color_accent));
+    outline: none;
   }
   &::-webkit-inner-spin-button {
     appearance: none;

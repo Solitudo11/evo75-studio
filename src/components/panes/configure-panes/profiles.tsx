@@ -132,19 +132,23 @@ const Actions = styled.div`
 const IconButton = styled.button`
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
-  height: 30px;
+  height: 32px;
+  min-width: 32px;
   padding: 0 9px;
-  border-radius: 6px;
+  border-radius: 9px;
   border: 1px solid var(--ui_border);
-  background: transparent;
-  color: var(--color_label);
+  background: var(--ui_control-bg);
+  box-shadow: var(--ui_control-shadow);
+  color: var(--ui_text);
   font-size: 0.78rem;
   cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
 
   &:hover {
-    color: var(--color_label-highlighted);
-    border-color: var(--color_label-highlighted);
+    background: var(--ui_control-hover);
+    transform: translateY(-1px);
   }
 
   &:disabled {

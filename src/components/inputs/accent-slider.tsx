@@ -10,8 +10,9 @@ export const HiddenInput = styled.input`
 const Switch = styled.label`
   position: relative;
   display: inline-block;
-  width: 60px;
-  height: 34px;
+  width: 46px;
+  height: 26px;
+  flex: none;
 `;
 const Slider = styled.span<{$ischecked?: boolean}>`
   position: absolute;
@@ -21,23 +22,30 @@ const Slider = styled.span<{$ischecked?: boolean}>`
   right: 0;
   bottom: 0;
   background-color: ${(props) =>
-    props.$ischecked ? 'var(--color_accent)' : 'var(--bg_control)'};
-  -webkit-transition: 0.4s;
-  transition: 0.4s;
-  border-radius: 4px;
+    props.$ischecked
+      ? 'var(--ui_accent, var(--color_accent))'
+      : 'var(--ui_track, var(--bg_control))'};
+  border: 1px solid
+    ${(props) =>
+      props.$ischecked
+        ? 'transparent'
+        : 'var(--ui_border, transparent)'};
+  -webkit-transition: 0.25s ease;
+  transition: 0.25s ease;
+  border-radius: 999px;
   &:before {
     position: absolute;
     content: '';
-    height: 26px;
-    width: 26px;
-    left: 4px;
-    bottom: 4px;
-    border-radius: 4px;
-    background-color: ${(props) =>
-      !props.$ischecked ? 'var(--bg_icon)' : 'var(--color_inside-accent)'};
-    -webkit-transition: 0.4s;
-    transition: 0.4s;
-    ${(props) => (props.$ischecked ? 'transform: translateX(26px)' : '')};
+    height: 20px;
+    width: 20px;
+    left: 2px;
+    top: 2px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    -webkit-transition: 0.25s ease;
+    transition: 0.25s ease;
+    ${(props) => (props.$ischecked ? 'transform: translateX(20px)' : '')};
   }
 `;
 
