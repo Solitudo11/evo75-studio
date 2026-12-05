@@ -49,6 +49,7 @@ import {useTranslation} from 'react-i18next';
 
 const MenuContainer = styled.div`
   padding: 8px 4px 16px 4px;
+  flex: 1;
 `;
 
 const MenuHeading = styled.div`
@@ -70,6 +71,34 @@ const MenuLabel = styled.span`
   overflow: hidden;
   text-overflow: ellipsis;
   color: inherit;
+`;
+
+const SidebarCell = styled(MenuCell)`
+  position: fixed;
+  top: 64px;
+  left: 0;
+  bottom: 0;
+  width: 256px;
+  height: auto;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  padding-left: 10px;
+  border-radius: 0 22px 22px 0;
+  border-left: none;
+  border-bottom: none;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+`;
+
+const SidebarFooter = styled.div`
+  margin-top: auto;
+  padding: 14px 12px 4px;
+  border-top: 1px solid var(--ui_border);
+  color: var(--ui_muted);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
 `;
 
 const BadgeRow = styled.div`
@@ -305,7 +334,7 @@ const ConfigureGrid = () => {
           pointerEvents: 'none',
           position: 'absolute',
           top: 50,
-          left: 0,
+          left: 260,
           right: 0,
         }}
       >
@@ -319,8 +348,8 @@ const ConfigureGrid = () => {
         </div>
       </ConfigureFlexCell>
 
-      <Grid style={{pointerEvents: 'none'}}>
-        <MenuCell style={{pointerEvents: 'all'}}>
+      <Grid style={{pointerEvents: 'none', paddingLeft: 284}}>
+        <SidebarCell style={{pointerEvents: 'all'}}>
           <MenuContainer>
             <MenuHeading>{t('Control center')}</MenuHeading>
             {(KeyboardRows || []).map(
@@ -339,8 +368,10 @@ const ConfigureGrid = () => {
               ),
             )}
           </MenuContainer>
-        </MenuCell>
+          <SidebarFooter>EVO75 Studio v0.3.2 · USB 配置模式</SidebarFooter>
+        </SidebarCell>
 
+        <div style={{gridColumn: 1, width: 0}} />
         {SelectedPane && <SelectedPane />}
       </Grid>
     </>

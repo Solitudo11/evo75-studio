@@ -49,7 +49,14 @@ export default () => {
         <TestContext.Provider value={testContextState}>
           <GlobalStyle />
           {hasHIDSupport && <UnconnectedGlobalMenu />}
-          <CanvasRouter />
+          <div
+            style={{
+              transform: location === '/' ? 'translateX(100px)' : undefined,
+              zIndex: 2,
+            }}
+          >
+            <CanvasRouter />
+          </div>
 
           <Home hasHIDSupport={hasHIDSupport}>
             {RouteComponents}
