@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "EVO75 Studio",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "identifier": "com.solitudo.evo75studio",
   "build": {
     "frontendDist": "../dist",

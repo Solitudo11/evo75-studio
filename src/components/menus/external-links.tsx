@@ -1,7 +1,6 @@
-import {faDiscord, faGithub} from '@fortawesome/free-brands-svg-icons';
+import {faGithub} from '@fortawesome/free-brands-svg-icons';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import styled from 'styled-components';
-import {VIALogo} from '../icons/via';
 import {CategoryMenuTooltip} from '../inputs/tooltip';
 
 const ExternalLinkContainer = styled.span`
@@ -40,24 +39,6 @@ const LinkButton = styled.a`
 
 export const ExternalLinks = () => (
   <ExternalLinkContainer>
-    <LinkButton
-      href="https://caniusevia.com/"
-      target="_blank"
-      rel="noreferrer"
-      aria-label="VIA firmware and docs"
-    >
-      <VIALogo height="17px" fill="currentColor" />
-      <CategoryMenuTooltip>Firmware + Docs</CategoryMenuTooltip>
-    </LinkButton>
-    <LinkButton
-      href="https://discord.gg/NStTR5YaPB"
-      target="_blank"
-      rel="noreferrer"
-      aria-label="Discord"
-    >
-      <FontAwesomeIcon icon={faDiscord} />
-      <CategoryMenuTooltip>Discord</CategoryMenuTooltip>
-    </LinkButton>
     <LinkButton
       href="https://github.com/Solitudo11/evo75-studio"
       target="_blank"
