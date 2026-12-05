@@ -119,6 +119,7 @@
   "Fast Key Mapping": "Fast Key Mapping",
   "Light Mode": "Light Mode",
   "Keycap Theme": "Keycap Theme",
+  "EVO75 WARM SILVER": "EVO75 Warm Silver",
   "Render Mode": "Render Mode",
   "Show Diagnostic Information": "Show Diagnostic Information",
   "Requires connected device": "Requires connected device",
@@ -481,5 +482,7 @@
   "Connected": "Connected",
   "Waiting for device": "Waiting for device",
   "Toggle theme": "Toggle theme",
-  "Control center": "Control center"
+  "Control center": "Control center",
+  "Colorway": "Colorway",
+  "Keyboard colorway": "Keyboard colorway"
 }

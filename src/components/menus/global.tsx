@@ -16,6 +16,7 @@ import {CategoryMenuTooltip} from '../inputs/tooltip';
 import {CategoryIconContainer} from '../panes/grid';
 import {ErrorLink, ErrorsPaneConfig} from '../panes/errors';
 import {ExternalLinks} from './external-links';
+import {ColorwaySelect} from './colorway-select';
 import {useTranslation} from 'react-i18next';
 import {LanguageSelect} from './language-select';
 
@@ -98,18 +99,20 @@ const Nav = styled.nav`
 const RightControls = styled.div`
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   flex: 0 0 auto;
+  min-width: 0;
 `;
 
 const ThemeToggle = styled.button`
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--ui_border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--ui_surface-2);
   color: var(--ui_muted);
   cursor: pointer;
@@ -121,8 +124,8 @@ const ThemeToggle = styled.button`
   }
 
   svg {
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
   }
 `;
 
@@ -130,9 +133,7 @@ const {DEBUG_PROD, MODE, DEV} = import.meta.env;
 const showDebugPane = MODE === 'development' || DEBUG_PROD === 'true' || DEV;
 
 const GlobalContainer = styled(Container)`
-  background: var(--ui_surface);
-  backdrop-filter: blur(22px) saturate(125%);
-  -webkit-backdrop-filter: blur(22px) saturate(125%);
+  background: var(--ui_surface-solid);
 `;
 
 export const UnconnectedGlobalMenu = () => {
@@ -176,6 +177,7 @@ export const UnconnectedGlobalMenu = () => {
         <Nav>{Panes}</Nav>
         <RightControls>
           <ErrorLink />
+          <ColorwaySelect />
           <ThemeToggle
             onClick={() => dispatch(toggleThemeMode())}
             title={t('Toggle theme')}

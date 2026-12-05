@@ -6,6 +6,7 @@ import {useAppSelector} from 'src/store/hooks';
 import {getSelectedTheme} from 'src/store/settingsSlice';
 import {getDarkenedColor} from 'src/utils/color-math';
 import {CSSVarObject} from 'src/utils/keyboard-rendering';
+import type {Theme} from 'src/utils/themes';
 import styled from 'styled-components';
 
 const CaseGroup = styled.div<{}>``;
@@ -34,8 +35,12 @@ const InnerCase = styled.div<{
 export const CaseInsideBorder = 10;
 
 export const Case = React.memo((props: {width: number; height: number}) => {
-  const theme = useAppSelector(getSelectedTheme);
-  const outsideColor = useMemo(() => theme[KeyColorType.Accent].c, [theme]);
+  const selectedTheme = useAppSelector(getSelectedTheme);
+  const theme = selectedTheme as Theme;
+  const outsideColor = useMemo(
+    () => theme.case?.c || theme[KeyColorType.Accent].c,
+    [theme],
+  );
   const properWidth =
     props.width * CSSVarObject.keyXPos - CSSVarObject.keyXSpacing;
   const properHeight =

@@ -35,7 +35,7 @@ const defaultStoreData = {
     renderMode: '2D' as const,
     themeMode: 'dark' as const,
     designDefinitionVersion: 'v3' as const,
-    themeName: 'OLIVIA_DARK',
+    themeName: 'EVO75_WARM_SILVER',
     hostKeyboardLayout: 'keymap_us',
     macroEditor: {
       smartOptimizeEnabled: true,
@@ -54,9 +54,28 @@ const defaultStoreData = {
 
 function initDeviceStore() {
   deviceStore = new Store(defaultStoreData);
+  return deviceStore;
 }
 
-initDeviceStore();
+const initialStore = initDeviceStore();
+
+// One-time migration: the old default was OLIVIA_DARK. Move existing installs
+// to the EVO75 warm-silver colourway without touching a user's later choice.
+try {
+  const migrationKey = 'evo75-colorway-warm-silver-v1';
+  if (!localStorage.getItem(migrationKey)) {
+    const settings = initialStore.get('settings');
+    if (settings && settings.themeName === 'OLIVIA_DARK') {
+      initialStore.set('settings', {
+        ...settings,
+        themeName: 'EVO75_WARM_SILVER',
+      });
+    }
+    localStorage.setItem(migrationKey, '1');
+  }
+} catch (err) {
+  console.warn('colourway migration skipped', err);
+}
 
 // TODO: invalidate cache if we change cache structure
 

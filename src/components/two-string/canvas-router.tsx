@@ -17,6 +17,7 @@ import {
   getSelectedTheme,
 } from 'src/store/settingsSlice';
 import {OVERRIDE_HID_CHECK} from 'src/utils/override';
+import type {Theme} from 'src/utils/themes';
 import {useSize} from 'src/utils/use-size';
 import styled from 'styled-components';
 import {useLocation} from 'wouter';
@@ -92,8 +93,12 @@ export const CanvasRouter = () => {
   const localDefinitions = Object.values(useAppSelector(getCustomDefinitions));
   const selectedDefinition = useAppSelector(getSelectedDefinition);
   const definitionVersion = useAppSelector(getDesignDefinitionVersion);
-  const theme = useAppSelector(getSelectedTheme);
-  const accentColor = useMemo(() => theme[KeyColorType.Accent].c, [theme]);
+  const selectedTheme = useAppSelector(getSelectedTheme);
+  const theme = selectedTheme as Theme;
+  const accentColor = useMemo(
+    () => theme.case?.c || theme[KeyColorType.Accent].c,
+    [theme],
+  );
   const showLoader =
     path === '/' && (!selectedDefinition || loadProgress !== 1);
   const versionDefinitions: DefinitionVersionMap[] = useMemo(

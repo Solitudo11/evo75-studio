@@ -22,7 +22,7 @@ const LayoutTitle = styled.label`
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: var(--ui_surface);
+  background: var(--ui_surface-solid);
   border-radius: 12px;
   font-size: 13px;
   font-weight: 500;
@@ -31,8 +31,6 @@ const LayoutTitle = styled.label`
   padding: 8px 12px;
   border: 1px solid var(--ui_border);
   box-shadow: var(--ui_shadow);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
   cursor: pointer;
   transition: all 0.16s ease-out;
   white-space: nowrap;

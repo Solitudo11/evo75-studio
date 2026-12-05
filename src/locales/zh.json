@@ -74,7 +74,8 @@
   "Show Design tab": "显示 ‘设计’ 标签",
   "Fast Key Mapping": "快速按键设置",
   "Light Mode": "明亮模式",
-  "Keycap Theme": "主题",
+  "Keycap Theme": "键盘配色",
+  "EVO75 WARM SILVER": "EVO75 暖银",
   "Render Mode": "渲染模式",
   "Show Diagnostic Information": "显示诊断信息",
   "Requires connected device": "需要连接设备",
@@ -481,5 +482,7 @@
   "Connected": "已连接",
   "Waiting for device": "等待设备",
   "Toggle theme": "切换主题",
-  "Control center": "控制台"
+  "Control center": "控制台",
+  "Colorway": "键盘配色",
+  "Keyboard colorway": "键盘配色"
 }

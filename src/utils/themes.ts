@@ -5,10 +5,19 @@ export type Theme = {
   alpha: KeyColorPair;
   mod: KeyColorPair;
   accent: KeyColorPair;
+  /** Optional physical case colour; defaults to the accent colour. */
+  case?: KeyColorPair;
 };
 
 export const THEMES = {
   ...{
+    // TickType EVO75 "FIRST LIGHT / 暖银": warm-grey keycaps on a silver case.
+    EVO75_WARM_SILVER: {
+      alpha: {c: '#C9C3B9', t: '#3D3833'},
+      mod: {c: '#A8A094', t: '#3D3833'},
+      accent: {c: '#8A8175', t: '#F5F0E8'},
+      case: {c: '#D6D2CC', t: '#3D3833'},
+    },
     // Nord (https://www.nordtheme.com/docs/colors-and-palettes) keycap colorway.
     // Mid-tone Polar Night caps so they stay distinct on both the light and dark UI;
     // the UI palette itself is in app.global.css, keyed on data-theme-family='nord'.
