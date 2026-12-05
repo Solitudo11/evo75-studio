@@ -1,6 +1,6 @@
 [package]
 name = "evo75-studio"
-version = "0.3.5"
+version = "0.3.6"
 description = "EVO75 Studio - a custom VIA-based configurator for the TickType EVO75"
 authors = ["Solitudo11"]
 license = "GPL-3.0-or-later"

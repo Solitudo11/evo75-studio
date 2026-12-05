@@ -343,7 +343,7 @@ const ConfigureGrid = () => {
               ),
             )}
           </MenuContainer>
-          <SidebarFooter>EVO75 Studio v0.3.5 · USB 配置模式</SidebarFooter>
+          <SidebarFooter>EVO75 Studio v0.3.6 · USB 配置模式</SidebarFooter>
         </SidebarCell>
 
         <div style={{gridColumn: 1, width: 0}} />
