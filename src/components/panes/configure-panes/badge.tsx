@@ -34,22 +34,25 @@ const KeyboardTitle = styled.label`
   pointer-events: all;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  background: var(--ui_surface-solid);
-  border-radius: 12px;
-  font-size: 13px;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  background: var(--ui_surface-2);
+  border-radius: 999px;
+  font-size: 12px;
   font-weight: 500;
   text-transform: none;
   color: var(--ui_text);
-  padding: 8px 12px;
   border: 1px solid var(--ui_border);
-  box-shadow: var(--ui_shadow);
+  box-shadow: none;
   cursor: pointer;
   transition: all 0.16s ease-out;
   white-space: nowrap;
 
   &:hover {
-    background: var(--ui_surface-2);
+    background: var(--ui_accent-soft);
+    border-color: var(--ui_accent);
   }
 `;
 
@@ -164,6 +167,7 @@ const KeyboardSelectors: React.FC<{
 };
 
 export const Badge = () => {
+  const {t} = useTranslation();
   const dispatch = useAppDispatch();
   const definitions = useAppSelector(getDefinitions);
   const selectedDefinition = useAppSelector(getSelectedDefinition);
@@ -200,7 +204,10 @@ export const Badge = () => {
 
   return (
     <Container>
-      <KeyboardTitle onClick={() => setShowList(!showList)}>
+      <KeyboardTitle
+        onClick={() => setShowList(!showList)}
+        title={t('Select keyboard')}
+      >
         {selectedDefinitionName}
 
         <FontAwesomeIcon

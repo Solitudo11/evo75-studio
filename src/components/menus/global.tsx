@@ -18,6 +18,9 @@ import {ErrorLink, ErrorsPaneConfig} from '../panes/errors';
 import {ExternalLinks} from './external-links';
 import {useTranslation} from 'react-i18next';
 import {LanguageSelect} from './language-select';
+import {Badge} from '../panes/configure-panes/badge';
+import {HostKeyboardLayoutBadge} from '../panes/configure-panes/host-keyboard-layout-badge';
+import {ColorwaySelect} from './colorway-select';
 
 const Container = styled.div`
   width: 100vw;
@@ -84,6 +87,14 @@ const StatusDot = styled.span<{$ready: boolean}>`
   background: ${(p) => (p.$ready ? '#62d38b' : 'var(--ui_muted)')};
   box-shadow: ${(p) =>
     p.$ready ? '0 0 10px rgba(98, 211, 139, 0.85)' : 'none'};
+`;
+
+const TopDeviceGroup = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-width: 0;
 `;
 
 const Nav = styled.nav`
@@ -169,12 +180,17 @@ export const UnconnectedGlobalMenu = () => {
         <Brand>
           EVO75<span>STUDIO</span>
         </Brand>
-        <StatusPill $ready={isReady}>
-          <StatusDot $ready={isReady} />
-          {isReady ? t('Connected') : t('Waiting for device')}
-        </StatusPill>
+        <TopDeviceGroup>
+          <StatusPill $ready={isReady}>
+            <StatusDot $ready={isReady} />
+            {isReady ? t('Connected') : t('Waiting for device')}
+          </StatusPill>
+          <Badge />
+          <HostKeyboardLayoutBadge />
+        </TopDeviceGroup>
         <Nav>{Panes}</Nav>
         <RightControls>
+          <ColorwaySelect />
           <ErrorLink />
           <ThemeToggle
             onClick={() => dispatch(toggleThemeMode())}

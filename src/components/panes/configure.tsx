@@ -25,9 +25,6 @@ import * as Layouts from './configure-panes/layouts';
 import * as RotaryEncoder from './configure-panes/custom/satisfaction75';
 import {makeCustomMenus} from './configure-panes/custom/menu-generator';
 import {LayerControl} from './configure-panes/layer-control';
-import {Badge} from './configure-panes/badge';
-import {HostKeyboardLayoutBadge} from './configure-panes/host-keyboard-layout-badge';
-import {ColorwaySelect} from '../menus/colorway-select';
 import {AccentButtonLarge} from '../inputs/accent-button';
 import {useAppSelector} from 'src/store/hooks';
 import {getSelectedDefinition} from 'src/store/definitionsSlice';
@@ -100,25 +97,6 @@ const SidebarFooter = styled.div`
   font-size: 11px;
   line-height: 1.5;
   letter-spacing: 0.02em;
-`;
-
-const BadgeRow = styled.div`
-  position: absolute;
-  top: 0;
-  right: 15px;
-
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-
-  /*
-   * Constant distance between the host-layout selector
-   * and the connected keyboard name.
-   */
-  gap: 10px;
-
-  pointer-events: none;
-  white-space: nowrap;
 `;
 
 const Rows = [
@@ -342,11 +320,6 @@ const ConfigureGrid = () => {
         <div style={{pointerEvents: 'all'}}>
           <LayerControl />
 
-          <BadgeRow>
-            <HostKeyboardLayoutBadge />
-            <Badge />
-            <ColorwaySelect />
-          </BadgeRow>
         </div>
       </ConfigureFlexCell>
 
@@ -370,7 +343,7 @@ const ConfigureGrid = () => {
               ),
             )}
           </MenuContainer>
-          <SidebarFooter>EVO75 Studio v0.3.4 · USB 配置模式</SidebarFooter>
+          <SidebarFooter>EVO75 Studio v0.3.5 · USB 配置模式</SidebarFooter>
         </SidebarCell>
 
         <div style={{gridColumn: 1, width: 0}} />
