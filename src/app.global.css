@@ -238,3 +238,141 @@ html[data-theme-family='nord'] a {
     filter: brightness(1.25);
   }
 }
+
+/* ── EVO75 Studio design layer ───────────────────────────────────────────
+   A dark, quiet "product stage" (iQunix-inspired) with a frosted light
+   alternative (MCHOSE-inspired). Everything is driven by --ui_* tokens so
+   the rest of the app keeps working unchanged. */
+:root {
+  --ui_radius: 20px;
+  --ui_radius-sm: 12px;
+  --ui_font: 'Segoe UI Variable', 'Segoe UI', 'Fira Sans', Helvetica, Arial,
+    sans-serif;
+}
+
+html[data-theme-mode='dark'] {
+  --ui_bg: #0a0c11;
+  --ui_bg-elev: #10131a;
+  --ui_surface: rgba(20, 23, 31, 0.72);
+  --ui_surface-solid: #151922;
+  --ui_surface-2: rgba(255, 255, 255, 0.055);
+  --ui_border: rgba(255, 255, 255, 0.085);
+  --ui_text: #f3f1ec;
+  --ui_muted: #8a8d96;
+  --ui_accent: #c7b8ff;
+  --ui_accent-strong: #a78bfa;
+  --ui_accent-soft: rgba(167, 139, 250, 0.15);
+  --ui_accent-contrast: #151021;
+  --ui_shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+  --ui_glow: rgba(167, 139, 250, 0.22);
+  --ui_glow-2: rgba(90, 160, 255, 0.1);
+
+  --color_label: var(--ui_muted);
+  --color_label-highlighted: var(--ui_text);
+  --border_color_cell: var(--ui_border);
+  --border_color_icon: var(--ui_border);
+  --bg_menu: var(--ui_surface-solid);
+  --bg_control: var(--ui_surface-2);
+  --bg_icon: var(--ui_accent-soft);
+  --bg_icon-highlighted: var(--ui_accent);
+  --color_icon-highlighted: var(--ui_accent-contrast);
+  --bg_outside-accent: transparent;
+  --bg_gradient: transparent;
+  --gradient: transparent;
+  --color_dark_grey: transparent;
+  --color_jet: var(--ui_bg);
+  --color_light-jet: var(--ui_bg-elev);
+}
+
+html[data-theme-mode='light'] {
+  --ui_bg: #e9ebef;
+  --ui_bg-elev: #f4f5f7;
+  --ui_surface: rgba(255, 255, 255, 0.72);
+  --ui_surface-solid: #ffffff;
+  --ui_surface-2: rgba(20, 22, 28, 0.05);
+  --ui_border: rgba(20, 22, 28, 0.1);
+  --ui_text: #16171b;
+  --ui_muted: #666b76;
+  --ui_accent: #16171b;
+  --ui_accent-strong: #000000;
+  --ui_accent-soft: rgba(20, 22, 28, 0.07);
+  --ui_accent-contrast: #ffffff;
+  --ui_shadow: 0 24px 60px rgba(40, 45, 60, 0.14);
+  --ui_glow: rgba(255, 255, 255, 0.9);
+  --ui_glow-2: rgba(180, 190, 210, 0.35);
+
+  --color_label: var(--ui_muted);
+  --color_label-highlighted: var(--ui_text);
+  --border_color_cell: var(--ui_border);
+  --border_color_icon: var(--ui_border);
+  --bg_menu: var(--ui_surface-solid);
+  --bg_control: var(--ui_surface-2);
+  --bg_icon: var(--ui_accent-soft);
+  --bg_icon-highlighted: var(--ui_accent);
+  --color_icon-highlighted: var(--ui_accent-contrast);
+  --bg_outside-accent: transparent;
+  --bg_gradient: transparent;
+  --gradient: transparent;
+  --color_dark_grey: transparent;
+  --color_jet: var(--ui_bg);
+  --color_light-jet: var(--ui_bg-elev);
+}
+
+body {
+  background:
+    radial-gradient(1100px 560px at 12% -8%, var(--ui_glow), transparent 62%),
+    radial-gradient(900px 520px at 92% 4%, var(--ui_glow-2), transparent 58%),
+    var(--ui_bg);
+  color: var(--ui_text);
+  font-family: var(--ui_font);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  background: transparent;
+}
+
+h2,
+h1,
+h3 {
+  color: var(--ui_text);
+  font-family: var(--ui_font);
+}
+
+a {
+  color: var(--ui_text);
+}
+
+button {
+  font-family: var(--ui_font);
+}
+
+::selection {
+  background: var(--ui_accent);
+  color: var(--ui_accent-contrast);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui_border) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--ui_border);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html[data-theme-mode='light'] .configure-tooltip {
+  background-color: rgba(22, 23, 27, 0.08);
+  color: var(--ui_text);
+}
+

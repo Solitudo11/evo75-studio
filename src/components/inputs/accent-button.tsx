@@ -45,11 +45,15 @@ export const AccentButtonLarge = styled(AccentButton)`
 
 export const PrimaryAccentButton = styled(AccentButtonBase)`
   color: ${(props) =>
-    props.disabled ? 'var(--bg_control)' : 'var(--color_inside-accent)'};
+    props.disabled
+      ? 'var(--color_label)'
+      : 'var(--ui_accent-contrast, var(--color_inside-accent))'};
   border-color: ${(props) =>
-    props.disabled ? 'var(--bg_control)' : 'var(--color_accent)'};
+    props.disabled
+      ? 'var(--ui_border, var(--bg_control))'
+      : 'var(--ui_accent, var(--color_accent))'};
   background-color: ${(props) =>
-    props.disabled ? 'transparent' : 'var(--color_accent)'};
+    props.disabled ? 'transparent' : 'var(--ui_accent, var(--color_accent))'};
   &:hover {
     filter: brightness(0.7);
   }

@@ -477,5 +477,9 @@
   "New terminal": "New terminal",
   "Task Manager": "Task Manager",
   "Paste as plain text": "Paste as plain text",
-  "Type email": "Type email"
+  "Type email": "Type email",
+  "Connected": "Connected",
+  "Waiting for device": "Waiting for device",
+  "Toggle theme": "Toggle theme",
+  "Control center": "Control center"
 }

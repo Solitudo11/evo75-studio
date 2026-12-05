@@ -2,9 +2,16 @@ import React, {useMemo} from 'react';
 import styled from 'styled-components';
 import {Link, useLocation} from 'wouter';
 import PANES from '../../utils/pane-config';
-import {useAppSelector} from 'src/store/hooks';
-import {getShowConsoleTab, getShowDesignTab} from 'src/store/settingsSlice';
+import {useAppDispatch, useAppSelector} from 'src/store/hooks';
+import {
+  getShowConsoleTab,
+  getShowDesignTab,
+  getThemeMode,
+  toggleThemeMode,
+} from 'src/store/settingsSlice';
+import {getIsSelectedDeviceReady} from 'src/store/devicesSlice';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
+import {faMoon, faSun} from '@fortawesome/free-solid-svg-icons';
 import {CategoryMenuTooltip} from '../inputs/tooltip';
 import {CategoryIconContainer} from '../panes/grid';
 import {ErrorLink, ErrorsPaneConfig} from '../panes/errors';
@@ -14,33 +21,108 @@ import {LanguageSelect} from './language-select';
 
 const Container = styled.div`
   width: 100vw;
-  height: 25px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border_color_cell);
+  height: 64px;
+  padding: 0 22px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--ui_border);
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 18px;
   position: relative;
+  z-index: 20;
 `;
 
 const Brand = styled.div`
-  position: absolute;
-  left: 24px;
-  top: 12px;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 8px;
-  font-size: 13px;
+  min-width: 178px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--color_accent);
+  letter-spacing: 0.13em;
+  color: var(--ui_text);
   text-transform: uppercase;
-  pointer-events: none;
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ui_accent);
+    box-shadow: 0 0 14px var(--ui_accent);
+    transform: translateY(-1px);
+  }
 
   span {
-    color: var(--color_label);
-    font-weight: 500;
-    letter-spacing: 0.18em;
+    color: var(--ui_muted);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+  }
+`;
+
+const StatusPill = styled.div<{$ready: boolean}>`
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--ui_border);
+  border-radius: 999px;
+  background: var(--ui_surface-2);
+  color: var(--ui_muted);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+`;
+
+const StatusDot = styled.span<{$ready: boolean}>`
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: ${(p) => (p.$ready ? '#62d38b' : 'var(--ui_muted)')};
+  box-shadow: ${(p) =>
+    p.$ready ? '0 0 10px rgba(98, 211, 139, 0.85)' : 'none'};
+`;
+
+const Nav = styled.nav`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+`;
+
+const RightControls = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+`;
+
+const ThemeToggle = styled.button`
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ui_border);
+  border-radius: 12px;
+  background: var(--ui_surface-2);
+  color: var(--ui_muted);
+  cursor: pointer;
+  transition: all 0.18s ease;
+
+  &:hover {
+    background: var(--ui_accent-soft);
+    color: var(--ui_accent);
+  }
+
+  svg {
+    width: 15px;
+    height: 15px;
   }
 `;
 
@@ -48,14 +130,18 @@ const {DEBUG_PROD, MODE, DEV} = import.meta.env;
 const showDebugPane = MODE === 'development' || DEBUG_PROD === 'true' || DEV;
 
 const GlobalContainer = styled(Container)`
-  background: var(--bg_outside-accent);
-  column-gap: 20px;
+  background: var(--ui_surface);
+  backdrop-filter: blur(22px) saturate(125%);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
 `;
 
 export const UnconnectedGlobalMenu = () => {
-  const {t, i18n} = useTranslation();
+  const {t} = useTranslation();
+  const dispatch = useAppDispatch();
   const showDesignTab = useAppSelector(getShowDesignTab);
   const showConsoleTab = useAppSelector(getShowConsoleTab);
+  const themeMode = useAppSelector(getThemeMode);
+  const isReady = useAppSelector(getIsSelectedDeviceReady);
 
   const [location] = useLocation();
 
@@ -68,7 +154,7 @@ export const UnconnectedGlobalMenu = () => {
         return (
           <Link key={pane.key} to={pane.path}>
             <CategoryIconContainer $selected={pane.path === location}>
-              <FontAwesomeIcon size={'xl'} icon={pane.icon} />
+              <FontAwesomeIcon size={'lg'} icon={pane.icon} />
               <CategoryMenuTooltip>{t(pane.title)}</CategoryMenuTooltip>
             </CategoryIconContainer>
           </Link>
@@ -81,12 +167,24 @@ export const UnconnectedGlobalMenu = () => {
     <React.Fragment>
       <GlobalContainer>
         <Brand>
-          EVO75<span>Studio</span>
+          EVO75<span>STUDIO</span>
         </Brand>
-        <ErrorLink />
-        {Panes}
-        <LanguageSelect />
-        <ExternalLinks />
+        <StatusPill $ready={isReady}>
+          <StatusDot $ready={isReady} />
+          {isReady ? t('Connected') : t('Waiting for device')}
+        </StatusPill>
+        <Nav>{Panes}</Nav>
+        <RightControls>
+          <ErrorLink />
+          <ThemeToggle
+            onClick={() => dispatch(toggleThemeMode())}
+            title={t('Toggle theme')}
+          >
+            <FontAwesomeIcon icon={themeMode === 'dark' ? faSun : faMoon} />
+          </ThemeToggle>
+          <LanguageSelect />
+          <ExternalLinks />
+        </RightControls>
       </GlobalContainer>
     </React.Fragment>
   );

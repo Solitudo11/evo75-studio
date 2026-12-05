@@ -11,41 +11,46 @@ import {keymapExtras} from 'src/utils/keymap-extras';
 
 const Container = styled.div`
   position: relative;
-  font-size: 18px;
+  font-size: 13px;
   pointer-events: none;
-  font-weight: 400;
+  font-weight: 500;
   flex: 0 0 auto;
 `;
 
 const LayoutTitle = styled.label`
   pointer-events: all;
-  display: inline-block;
-  background: var(--color_accent);
-  border-bottom-left-radius: 6px;
-  border-bottom-right-radius: 6px;
-  font-size: 18px;
-  text-transform: uppercase;
-  color: var(--color_inside-accent);
-  padding: 1px 10px;
-  border: solid 1px var(--bg_control);
-  border-top: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--ui_surface);
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: none;
+  color: var(--ui_text);
+  padding: 8px 12px;
+  border: 1px solid var(--ui_border);
+  box-shadow: var(--ui_shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   cursor: pointer;
-  transition: all 0.1s ease-out;
+  transition: all 0.16s ease-out;
   white-space: nowrap;
 
   &:hover {
-    filter: brightness(0.7);
+    background: var(--ui_surface-2);
   }
 `;
 
 const LayoutList = styled.ul<{$show: boolean}>`
-  padding: 0;
-  border: 1px solid var(--bg_control);
+  padding: 6px;
+  border: 1px solid var(--ui_border);
   width: 220px;
-  border-radius: 6px;
-  background-color: var(--bg_menu);
+  border-radius: 14px;
+  background-color: var(--ui_surface-solid);
+  box-shadow: var(--ui_shadow);
   margin: 0;
-  margin-top: 5px;
+  margin-top: 8px;
   right: 0;
   position: absolute;
   pointer-events: ${(props) => (props.$show ? 'all' : 'none')};
@@ -66,25 +71,21 @@ const LayoutButton = styled.button<{$selected?: boolean}>`
   text-overflow: ellipsis;
   width: 100%;
   border: none;
+  border-radius: 9px;
   background: ${(props) =>
-    props.$selected ? 'var(--bg_icon-highlighted)' : 'transparent'};
+    props.$selected ? 'var(--ui_accent-soft)' : 'transparent'};
   color: ${(props) =>
-    props.$selected
-      ? 'var(--color_icon_highlighted)'
-      : 'var(--color_label-highlighted)'};
+    props.$selected ? 'var(--ui_text)' : 'var(--ui_muted)'};
   cursor: pointer;
   text-align: left;
-  font-size: 14px;
-  padding: 5px 10px;
+  font-size: 13px;
+  padding: 9px 10px;
 
   &:hover {
     border: none;
     background: ${(props) =>
-      props.$selected ? 'var(--bg_icon-highlighted)' : 'var(--bg_control)'};
-    color: ${(props) =>
-      props.$selected
-        ? 'var(--color_control-highlighted)'
-        : 'var(--color_label-highlighted)'};
+      props.$selected ? 'var(--ui_accent-soft)' : 'var(--ui_surface-2)'};
+    color: var(--ui_text);
   }
 `;
 

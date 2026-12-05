@@ -16,7 +16,6 @@ import {
   getDesignDefinitionVersion,
   getSelectedTheme,
 } from 'src/store/settingsSlice';
-import {getDarkenedColor} from 'src/utils/color-math';
 import {OVERRIDE_HID_CHECK} from 'src/utils/override';
 import {useSize} from 'src/utils/use-size';
 import styled from 'styled-components';
@@ -35,11 +34,37 @@ const KeyboardBG = styled.div<{
   right: 0;
   bottom: 0;
   left: 0;
-  background: ${(props) =>
-    `linear-gradient(30deg, rgba(150,150,150,1) 10%,${getDarkenedColor(
-      props.$color,
-    )} 50%, rgba(150,150,150,1) 90%)`};
+  background:
+    radial-gradient(
+      ellipse 55% 70% at 50% 16%,
+      color-mix(in srgb, ${(props) => props.$color} 22%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 80% 60% at 78% 82%,
+      color-mix(in srgb, ${(props) => props.$color} 9%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(180deg, var(--ui_bg-elev) 0%, var(--ui_bg) 100%);
   opacity: ${(props) => (props.$visible ? 1 : 0)};
+  transition: opacity 0.3s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      rgba(255, 255, 255, 0.07) 1px,
+      transparent 1px
+    );
+    background-size: 26px 26px;
+    mask-image: radial-gradient(
+      ellipse 60% 55% at 50% 45%,
+      #000 0%,
+      transparent 75%
+    );
+    pointer-events: none;
+  }
 `;
 
 const KeyboardRouteGroup = styled.div<{
@@ -99,7 +124,7 @@ export const CanvasRouter = () => {
     <>
       <div
         style={{
-          height: 500,
+          height: 440,
           width: '100%',
           top: 0,
           transform: hideCanvasScene
@@ -170,7 +195,7 @@ const KeyboardGroupContainer = styled.div`
   display: block;
   white-space: nowrap;
   height: 100%;
-  background: linear-gradient(90deg, red, blue);
+  background: transparent;
   width: max-content;
   position: absolute;
   top: 0;

@@ -36,6 +36,17 @@ EVO75 Studio 的目标是把 EVO75 常用的事情做成“点一下”：
 
 ## 界面
 
+v0.2.0 起提供两套皮肤，右上角太阳/月亮按钮切换：
+
+- **玄潭黑**：炭黑底、淡紫强调、磨砂卡片，偏 iQunix 的高对比风格。
+- **霜茶白**：浅灰底、黑白胶囊、大留白，偏迈从 M HUB 的轻盈风格。
+
+![深色主界面](docs/screenshot-main.png)
+
+![浅色主界面](docs/screenshot-light.png)
+
+![配置方案](docs/screenshot-profiles.png)
+
 ![宏模板](docs/screenshot-macros.png)
 
 ## 开发

@@ -76,7 +76,7 @@ const TEMPLATES: MacroTemplate[] = [
 
 const PaneBase = styled(CenterPane)`
   height: 100%;
-  background: var(--color_dark_grey);
+  background: transparent;
   overflow: auto;
 `;
 
@@ -119,7 +119,7 @@ const IconBadge = styled.div`
   align-items: center;
   justify-content: center;
   color: var(--color_inside-accent);
-  background: var(--color_accent);
+  background: var(--ui_accent);
   flex: 0 0 auto;
 `;
 

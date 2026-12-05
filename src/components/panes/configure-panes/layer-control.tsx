@@ -11,34 +11,50 @@ import {useTranslation} from 'react-i18next';
 
 const Container = styled.div`
   position: absolute;
-  left: 15px;
-  font-weight: 400;
-  top: 10px;
+  left: 24px;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 7px 5px 12px;
+  border: 1px solid var(--ui_border);
+  border-radius: 14px;
+  background: var(--ui_surface);
+  box-shadow: var(--ui_shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 `;
+
 const Label = styled.label`
-  font-size: 20px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color_label-highlighted);
+  color: var(--ui_muted);
   margin-right: 6px;
 `;
+
 const LayerButton = styled.button<{$selected?: boolean}>`
   outline: none;
-  font-variant-numeric: tabular-nums;
   border: none;
-  background: ${(props) =>
-    props.$selected ? 'var(--color_accent)' : 'transparent'};
-  color: ${(props) =>
-    props.$selected
-      ? 'var(--color_inside-accent)'
-      : 'var(--color_label-highlighted)'};
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
-  font-size: 20px;
-  font-weight: 400;
+  transition: all 0.16s ease;
+  background: ${(props) =>
+    props.$selected ? 'var(--ui_accent)' : 'transparent'};
+  color: ${(props) =>
+    props.$selected ? 'var(--ui_accent-contrast)' : 'var(--ui_muted)'};
+
   &:hover {
-    border: none;
-    background: ${(props) => (props.$selected ? 'auto' : 'var(--bg_menu)')};
+    background: ${(props) =>
+      props.$selected ? 'var(--ui_accent)' : 'var(--ui_surface-2)'};
     color: ${(props) =>
-      props.$selected ? 'auto' : 'var(--color_label-highlighted)'};
+      props.$selected ? 'var(--ui_accent-contrast)' : 'var(--ui_text)'};
   }
 `;
 

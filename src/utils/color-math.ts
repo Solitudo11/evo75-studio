@@ -3,7 +3,6 @@ import {THEMES} from 'src/utils/themes';
 export const isNordTheme = (themeName: string) => themeName === 'NORD';
 
 export const updateCSSVariables = (themeName: keyof typeof THEMES) => {
-  const selectedTheme = THEMES[themeName] || THEMES['OLIVIA_DARK'];
   const root = document.documentElement;
 
   if (isNordTheme(themeName)) {
@@ -14,8 +13,11 @@ export const updateCSSVariables = (themeName: keyof typeof THEMES) => {
     return;
   }
   delete root.dataset.themeFamily;
-  root.style.setProperty('--color_accent', selectedTheme.accent.c);
-  root.style.setProperty('--color_inside-accent', selectedTheme.accent.t);
+  // The VIA components still read --color_accent / --color_inside-accent.
+  // Point them at the new UI skin instead of the keycap theme accent so the
+  // interface keeps one coherent accent in both dark and light mode.
+  root.style.setProperty('--color_accent', 'var(--ui_accent)');
+  root.style.setProperty('--color_inside-accent', 'var(--ui_accent-soft)');
 };
 
 export const getRandomColor = () =>

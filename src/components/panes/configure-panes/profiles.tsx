@@ -12,7 +12,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {useTranslation} from 'react-i18next';
-import {AccentButton} from '../../inputs/accent-button';
+import {PrimaryAccentButton} from '../../inputs/accent-button';
 import {CenterPane} from '../pane';
 import {SpanOverflowCell} from '../grid';
 import {useAppDispatch} from 'src/store/hooks';
@@ -31,7 +31,7 @@ import {
 const PaneBase = styled(CenterPane)`
   height: 100%;
   overflow-y: auto;
-  background: var(--color_dark_grey);
+  background: transparent;
 `;
 
 const Container = styled.div`
@@ -78,12 +78,12 @@ const Card = styled.div<{$active?: boolean}>`
   justify-content: space-between;
   gap: 14px;
   padding: 14px 16px;
-  border-radius: 10px;
+  border-radius: 14px;
   border: 1px solid
     ${(props) =>
-      props.$active ? 'var(--color_accent)' : 'var(--color_medium-grey)'};
+      props.$active ? 'var(--ui_accent)' : 'var(--ui_border)'};
   background: ${(props) =>
-    props.$active ? 'rgba(224, 122, 95, 0.10)' : 'rgba(255, 255, 255, 0.035)'};
+    props.$active ? 'var(--ui_accent-soft)' : 'var(--ui_surface-2)'};
 `;
 
 const CardMain = styled.div`
@@ -112,8 +112,8 @@ const ActiveBadge = styled.span`
   font-size: 0.65rem;
   padding: 2px 7px;
   border-radius: 99px;
-  background: var(--color_accent);
-  color: #1d1b1b;
+  background: var(--ui_accent);
+  color: var(--ui_accent-contrast);
   font-weight: 700;
 `;
 
@@ -136,7 +136,7 @@ const IconButton = styled.button`
   height: 30px;
   padding: 0 9px;
   border-radius: 6px;
-  border: 1px solid var(--color_medium-grey);
+  border: 1px solid var(--ui_border);
   background: transparent;
   color: var(--color_label);
   font-size: 0.78rem;
@@ -155,8 +155,8 @@ const IconButton = styled.button`
 
 const Empty = styled.div`
   padding: 28px 20px;
-  border: 1px dashed var(--color_medium-grey);
-  border-radius: 10px;
+  border: 1px dashed var(--ui_border);
+  border-radius: 14px;
   text-align: center;
   color: var(--color_label);
   font-size: 0.88rem;
@@ -343,10 +343,10 @@ export const Pane: React.FC = () => {
                 <FontAwesomeIcon icon={faUpload} />
                 {t('导入')}
               </IconButton>
-              <AccentButton onClick={handleSave} disabled={busy}>
+              <PrimaryAccentButton onClick={handleSave} disabled={busy}>
                 <FontAwesomeIcon icon={faPlus} style={{marginRight: 6}} />
                 {t('保存当前配置')}
-              </AccentButton>
+              </PrimaryAccentButton>
             </div>
           </Header>
 

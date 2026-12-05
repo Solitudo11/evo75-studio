@@ -16,7 +16,7 @@ import {getSelectedDefinition} from 'src/store/definitionsSlice';
 const PaneBase = styled(CenterPane)`
   height: 100%;
   overflow-y: auto;
-  background: var(--color_dark_grey);
+  background: transparent;
 `;
 
 const Container = styled.div`
@@ -34,7 +34,7 @@ const Heading = styled.h2`
   margin: 0;
   font-size: 1.35rem;
   font-weight: 600;
-  color: var(--color_label-highlighted);
+  color: var(--ui_text);
 `;
 
 const Sub = styled.p`
@@ -49,8 +49,8 @@ const Current = styled.div`
   color: var(--color_label);
   padding: 8px 12px;
   border-radius: 8px;
-  border: 1px solid var(--color_medium-grey);
-  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--ui_border);
+  background: var(--ui_surface-2);
 `;
 
 const Grid = styled.div`
@@ -65,16 +65,16 @@ const Card = styled.button`
   gap: 12px;
   text-align: left;
   padding: 14px;
-  border-radius: 10px;
-  border: 1px solid var(--color_medium-grey);
-  background: rgba(255, 255, 255, 0.035);
+  border-radius: 14px;
+  border: 1px solid var(--ui_border);
+  background: var(--ui_surface-2);
   color: var(--color_label);
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
 
   &:hover {
-    border-color: var(--color_accent);
-    background: rgba(224, 122, 95, 0.08);
+    border-color: var(--ui_accent);
+    background: var(--ui_accent-soft);
   }
 
   &:disabled {
@@ -104,7 +104,7 @@ const CardBody = styled.div`
 const CardTitle = styled.span`
   font-size: 0.92rem;
   font-weight: 600;
-  color: var(--color_label-highlighted);
+  color: var(--ui_text);
 `;
 
 const CardDesc = styled.span`

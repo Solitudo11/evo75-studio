@@ -477,5 +477,9 @@
   "New terminal": "新终端",
   "Task Manager": "任务管理器",
   "Paste as plain text": "粘贴为纯文本",
-  "Type email": "输入邮箱"
+  "Type email": "输入邮箱",
+  "Connected": "已连接",
+  "Waiting for device": "等待设备",
+  "Toggle theme": "切换主题",
+  "Control center": "控制台"
 }

@@ -48,13 +48,23 @@ import {getRenderMode, getSelectedTheme} from 'src/store/settingsSlice';
 import {useTranslation} from 'react-i18next';
 
 const MenuContainer = styled.div`
-  padding: 15px 10px 20px 10px;
+  padding: 8px 4px 16px 4px;
+`;
+
+const MenuHeading = styled.div`
+  padding: 4px 12px 12px;
+  color: var(--ui_muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
 `;
 
 const MenuLabel = styled.span`
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 500;
   line-height: 18px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   text-transform: none;
   white-space: nowrap;
   overflow: hidden;
@@ -312,6 +322,7 @@ const ConfigureGrid = () => {
       <Grid style={{pointerEvents: 'none'}}>
         <MenuCell style={{pointerEvents: 'all'}}>
           <MenuContainer>
+            <MenuHeading>{t('Control center')}</MenuHeading>
             {(KeyboardRows || []).map(
               ({Icon, Title}: {Icon: any; Title: string}, idx: number) => (
                 <Row
