@@ -39,11 +39,24 @@ jobs:
           tagName: v__VERSION__
           releaseName: 'v__VERSION__'
           releaseBody: |
-            下载 `EVO75.Studio_*_x64-setup.exe` 安装，或使用免安装的 `evo75-studio.exe`。
+            **安装版（推荐）**：下载 `EVO75.Studio_*_x64-setup.exe`，安装到当前用户目录，带卸载入口。
+            **免安装版**：下载 `EVO75-Studio_*_portable.exe`，双击直接运行，不写卸载信息；删除文件即卸载。
 
             - 基于 VIA 3 的中文 EVO75 配置工具
             - 配置方案 / 灯效预设 / 宏模板
             - 请使用 USB 有线连接进行改键
-          releaseDraft: true
+          releaseDraft: false
           prerelease: false
           args: --bundles nsis
+
+      - name: Upload portable build
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $version = $tag.TrimStart('v')
+          $dst = "EVO75-Studio_${version}_portable.exe"
+          Copy-Item "src-tauri/target/release/evo75-studio.exe" $dst
+          gh release upload $tag $dst --clobber
