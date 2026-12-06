@@ -1,7 +1,7 @@
 import React, {useMemo, useState} from 'react';
 import styled from 'styled-components';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
-import {faAngleDown, faPlus} from '@fortawesome/free-solid-svg-icons';
+import {faAngleDown, faPen, faPlus} from '@fortawesome/free-solid-svg-icons';
 import {HID} from '../../../shims/node-hid';
 import type {VIADefinitionV2, VIADefinitionV3} from '@the-via/reader';
 import type {ConnectedDevice} from '../../../types/types';
@@ -17,6 +17,7 @@ import {
 } from 'src/store/devicesSlice';
 import {selectConnectedDeviceByPath} from 'src/store/devicesThunks';
 import {isElectron} from 'src/utils/running-context';
+import {RenameDeviceDialog} from 'src/components/devices/rename-device-dialog';
 import {
   getDeviceFingerprint,
   useDeviceRegistry,
@@ -81,7 +82,9 @@ const KeyboardList = styled.ul<{$show: boolean}>`
 `;
 
 const KeyboardButton = styled.button<{$selected?: boolean}>`
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   outline: none;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -120,6 +123,12 @@ const ClickCover = styled.div`
   background: rgba(0, 0, 0, 0.75);
 `;
 
+const MenuDivider = styled.div`
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--ui_border);
+`;
+
 type ConnectedKeyboardDefinition = [
   string,
   VIADefinitionV2 | VIADefinitionV3,
@@ -132,6 +141,7 @@ const KeyboardSelectors: React.FC<{
   selectedPath: string;
   onClickOut: () => void;
   selectKeyboard: (kb: string) => void;
+  onRename: () => void;
 }> = (props) => {
   const {t} = useTranslation();
 
@@ -160,6 +170,12 @@ const KeyboardSelectors: React.FC<{
           );
         })}
 
+        <MenuDivider />
+        <KeyboardButton onClick={props.onRename}>
+          <FontAwesomeIcon icon={faPen} style={{width: '14px'}} />
+          {t('Edit keyboard name')}
+        </KeyboardButton>
+
         {!isElectron && (
           <KeyboardButton onClick={requestAndChangeDevice}>
             {t('Authorize New')}
@@ -185,6 +201,7 @@ export const Badge = () => {
   const selectedDevice = useAppSelector(getSelectedConnectedDevice);
   const registry = useDeviceRegistry();
   const [showList, setShowList] = useState(false);
+  const [showRename, setShowRename] = useState(false);
 
   const selectedDeviceRecord = selectedDevice
     ? registry.devices.find(
@@ -252,7 +269,18 @@ export const Badge = () => {
           dispatch(selectConnectedDeviceByPath(path));
           setShowList(false);
         }}
+        onRename={() => {
+          setShowList(false);
+          setShowRename(true);
+        }}
       />
+
+      {showRename && (
+        <RenameDeviceDialog
+          device={selectedDevice}
+          onClose={() => setShowRename(false)}
+        />
+      )}
     </Container>
   );
 };
