@@ -31,7 +31,7 @@ EVO75 Studio 的目标是把 EVO75 常用的事情做成“点一下”：
 | 宏模板一键写入 | ✅ |
 | 键盘配色快速切换（暖银/暗夜/Nord/橄榄/奶白） | ✅ |
 | 桌面端（Tauri 2 + 原生 HID） | ✅ |
-| NSIS 安装包 / 免安装 exe | ✅ |
+| 单文件 exe（无需安装） | ✅ |
 | 网页版构建 | ✅（静态 `dist/`） |
 
 > 注意：EVO75 的 2.4G 接收器（PID `0x3002`）不是 VIA 配置接口；配置请使用 USB 有线连接。蓝牙/2.4G 下可以正常使用键盘，但改键需要 USB。
@@ -96,7 +96,7 @@ Tauri 会先启动 Vite，再打开原生窗口；原生 HID 桥会自动枚举 
 # 网页静态文件 -> dist/
 npm run build
 
-# Windows 安装包 + exe -> src-tauri/target/release/bundle/nsis/
+# Windows 单文件 exe -> src-tauri/target/release/evo75-studio.exe
 npm run tauri:build
 ```
 
