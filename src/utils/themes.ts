@@ -18,6 +18,63 @@ export const THEMES = {
       accent: {c: '#8A8175', t: '#F5F0E8'},
       case: {c: '#D6D2CC', t: '#3D3833'},
     },
+    // The other nine official EVO75 finishes, sampled from TickType / Evoworks
+    // product photography (anodized: Ice Blue, Light Sage, Sand Gold, Basalt
+    // Grey, Tyrian; spray-coated: Nova White, Babypink, Eclipse Grey, Nebula).
+    EVO75_ICE_BLUE: {
+      alpha: {c: '#E2E8E8', t: '#3E4750'},
+      mod: {c: '#C2D3DB', t: '#3E4750'},
+      accent: {c: '#E6C6CC', t: '#3E4750'},
+      case: {c: '#B7D1DE', t: '#3E4750'},
+    },
+    EVO75_LIGHT_SAGE: {
+      alpha: {c: '#D6E2D0', t: '#3A3D38'},
+      mod: {c: '#E9E4D5', t: '#3A3D38'},
+      accent: {c: '#C7A86A', t: '#2F2C26'},
+      case: {c: '#C5D3BE', t: '#3A3D38'},
+    },
+    EVO75_SAND_GOLD: {
+      alpha: {c: '#D9D4CA', t: '#3B342E'},
+      mod: {c: '#6E5F52', t: '#F0E8DD'},
+      accent: {c: '#C39A62', t: '#2F2923'},
+      case: {c: '#D8D3CA', t: '#3B342E'},
+    },
+    EVO75_TYRIAN: {
+      alpha: {c: '#C9C4CC', t: '#2F2933'},
+      mod: {c: '#4A3F50', t: '#E9E1EC'},
+      accent: {c: '#B0528A', t: '#F7EAF2'},
+      case: {c: '#6B5B73', t: '#F0E9F2'},
+    },
+    EVO75_BASALT_GREY: {
+      alpha: {c: '#5B5B5B', t: '#D5D5D5'},
+      mod: {c: '#3A3A3A', t: '#D5D5D5'},
+      accent: {c: '#D34A43', t: '#FFF5F4'},
+      case: {c: '#4A4A4A', t: '#D5D5D5'},
+    },
+    EVO75_NOVA_WHITE: {
+      alpha: {c: '#EAE9E5', t: '#3A3937'},
+      mod: {c: '#B8B6B2', t: '#2E2D2B'},
+      accent: {c: '#C43E36', t: '#FFF5F4'},
+      case: {c: '#DBDAD6', t: '#3A3937'},
+    },
+    EVO75_BABY_PINK: {
+      alpha: {c: '#F0DDE1', t: '#5A3F45'},
+      mod: {c: '#D8B4BC', t: '#4A3238'},
+      accent: {c: '#C43A3E', t: '#FFF4F4'},
+      case: {c: '#E6C9CF', t: '#5A3F45'},
+    },
+    EVO75_ECLIPSE_GREY: {
+      alpha: {c: '#9C9B97', t: '#2C2B29'},
+      mod: {c: '#CBCAC6', t: '#333230'},
+      accent: {c: '#D6A93B', t: '#2F2818'},
+      case: {c: '#B8B7B3', t: '#333230'},
+    },
+    EVO75_NEBULA: {
+      alpha: {c: '#2C2C2C', t: '#E8D8B8'},
+      mod: {c: '#161616', t: '#E8D8B8'},
+      accent: {c: '#E07A2E', t: '#1A120B'},
+      case: {c: '#1E1E1E', t: '#E8D8B8'},
+    },
     // Nord (https://www.nordtheme.com/docs/colors-and-palettes) keycap colorway.
     // Mid-tone Polar Night caps so they stay distinct on both the light and dark UI;
     // the UI palette itself is in app.global.css, keyed on data-theme-family='nord'.

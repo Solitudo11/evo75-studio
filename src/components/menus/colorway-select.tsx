@@ -7,12 +7,17 @@ import {useAppDispatch, useAppSelector} from 'src/store/hooks';
 import {getThemeName, updateThemeName} from 'src/store/settingsSlice';
 import {THEMES, Theme} from 'src/utils/themes';
 
-const COLORWAYS: {id: keyof typeof THEMES; label: string}[] = [
-  {id: 'EVO75_WARM_SILVER', label: 'EVO75 暖银'},
-  {id: 'OLIVIA_DARK', label: 'Olivia 暗夜'},
-  {id: 'NORD', label: 'Nord 极夜'},
-  {id: 'OLIVE', label: 'Olive 橄榄'},
-  {id: 'HONEY_MILK', label: 'Honey Milk 奶白'},
+const COLORWAYS: {id: keyof typeof THEMES; labelKey: string}[] = [
+  {id: 'EVO75_WARM_SILVER', labelKey: 'EVO75 WARM SILVER'},
+  {id: 'EVO75_ICE_BLUE', labelKey: 'EVO75 ICE BLUE'},
+  {id: 'EVO75_LIGHT_SAGE', labelKey: 'EVO75 LIGHT SAGE'},
+  {id: 'EVO75_SAND_GOLD', labelKey: 'EVO75 SAND GOLD'},
+  {id: 'EVO75_BASALT_GREY', labelKey: 'EVO75 BASALT GREY'},
+  {id: 'EVO75_TYRIAN', labelKey: 'EVO75 TYRIAN'},
+  {id: 'EVO75_NOVA_WHITE', labelKey: 'EVO75 NOVA WHITE'},
+  {id: 'EVO75_BABY_PINK', labelKey: 'EVO75 BABY PINK'},
+  {id: 'EVO75_ECLIPSE_GREY', labelKey: 'EVO75 ECLIPSE GREY'},
+  {id: 'EVO75_NEBULA', labelKey: 'EVO75 NEBULA'},
 ];
 
 const Wrapper = styled.div`
@@ -158,7 +163,7 @@ export const ColorwaySelect = () => {
 
       <Popover $show={show}>
         <PopoverTitle>{t('Keyboard colorway')}</PopoverTitle>
-        {options.map(({id, label, theme}) => {
+        {options.map(({id, labelKey, theme}) => {
           const selected = themeName === id;
           return (
             <Option
@@ -175,7 +180,7 @@ export const ColorwaySelect = () => {
                 <Swatch $color={theme.mod.c} />
                 <Swatch $color={theme.accent.c} />
               </Swatches>
-              <Label>{label}</Label>
+              <Label>{t(labelKey)}</Label>
               {selected && (
                 <Check>
                   <FontAwesomeIcon icon={faCheck} />
