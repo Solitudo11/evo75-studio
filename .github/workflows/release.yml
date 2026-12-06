@@ -45,15 +45,17 @@ jobs:
           $version = $tag.TrimStart('v')
           $asset = "EVO75-Studio_${version}_x64.exe"
           Copy-Item "src-tauri/target/release/evo75-studio.exe" $asset
-          $notes = @"
-          下载 ``$asset``，双击直接运行，无需安装；删除文件即卸载。
-
-          - 基于 VIA 3 的中文 EVO75 配置工具
-          - 配置方案 / 灯效预设 / 宏模板
-          - 请使用 USB 有线连接进行改键
-          "@
+          $prev = git describe --tags --abbrev=0 "$tag^" 2>$null
+          if ($LASTEXITCODE -ne 0) { $prev = $null }
+          if ($prev) {
+            $changes = (git log --pretty=format:"- %s" "$prev..$tag") -join "`n"
+          } else {
+            $changes = (git log --pretty=format:"- %s" $tag) -join "`n"
+          }
+          $notes = "## 本次改动`n$changes`n`n## 下载`n下载 ``$asset``，双击直接运行，无需安装；删除文件即取消安装。`n`n- 基于 VIA 3 的中文 EVO75 配置工具`n- 请使用 USB 有线连接进行改键"
           gh release view $tag 2>$null | Out-Null
           if ($LASTEXITCODE -eq 0) {
+            gh release edit $tag --notes $notes
             gh release upload $tag $asset --clobber
           } else {
             gh release create $tag $asset --title $tag --notes $notes --latest
