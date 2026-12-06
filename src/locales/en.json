@@ -496,5 +496,12 @@
   "Toggle theme": "Toggle theme",
   "Control center": "Control center",
   "Colorway": "Colorway",
-  "Keyboard colorway": "Keyboard colorway"
+  "Keyboard colorway": "Keyboard colorway",
+  "Name your keyboard": "Name your keyboard",
+  "Name this keyboard so you can find it next time.": "Give this keyboard a name so it's easy to recognize next time.",
+  "Keyboard name": "Keyboard name",
+  "Save name": "Save name",
+  "Later": "Later",
+  "Got it": "Got it",
+  "2.4G connection only supports normal typing. Remapping, macros, lighting and profiles require a USB cable.": "2.4G connection only supports normal typing.\nRemapping, macros, lighting and profiles require a USB cable."
 }

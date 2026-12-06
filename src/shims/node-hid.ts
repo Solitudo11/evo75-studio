@@ -60,6 +60,8 @@ const tagDevice = (device: HIDDevice): WebVIADevice => {
     productId: device.productId ?? -1,
     path,
     productName: device.productName,
+    serialNumber: (device as any).serialNumber,
+    manufacturer: (device as any).manufacturer,
   };
   return (ExtendedHID._cache[path] = HIDDevice);
 };

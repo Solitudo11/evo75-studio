@@ -37,6 +37,8 @@ import {OVERRIDE_HID_CHECK} from 'src/utils/override';
 import {KeyboardValue} from 'src/utils/keyboard-api';
 import {useTranslation} from 'react-i18next';
 import {MessageDialog} from './inputs/message-dialog';
+import {DeviceNameDialog} from './devices/device-name-dialog';
+import {ConnectionModeNotice} from './devices/connection-mode-notice';
 import {formatNumberAsHex} from 'src/utils/format';
 
 const ErrorHome = styled.div`
@@ -255,6 +257,8 @@ export const Home: React.FC<HomeProps> = (props) => {
           )}
         </MessageDialog>
       )}
+      <DeviceNameDialog />
+      <ConnectionModeNotice />
       {props.children}
     </>
   );

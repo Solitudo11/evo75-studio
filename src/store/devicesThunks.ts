@@ -48,6 +48,12 @@ import {isAuthorizedDeviceConnected} from 'src/utils/type-predicates';
 import {loadFirmwareVersion, loadKeycodesVersion} from './firmwareSlice';
 import {loadDefinitionName} from './definitionNameSlice';
 import {KeycodesVersionProtocolError} from 'src/utils/keycodes-version';
+import {
+  ensureDeviceRegistered,
+  getDeviceFingerprint,
+  getPreferredDeviceId,
+} from 'src/utils/device-registry';
+import {isTauri} from 'src/shims/tauri-hid';
 
 const selectConnectedDeviceRetry = createRetry(8, 100);
 
@@ -98,6 +104,9 @@ const selectConnectedDevice =
       // John you drongo, don't trust the compiler, dispatches are totes awaitable for async thunks
       await dispatch(loadKeymapFromDevice(connectedDevice));
       dispatch(markDeviceReady(connectedDevice.path));
+      if (isTauri()) {
+        ensureDeviceRegistered(connectedDevice);
+      }
       selectConnectedDeviceRetry.clear();
     } catch (e) {
       if (e instanceof KeycodesVersionProtocolError) {
@@ -194,7 +203,14 @@ export const reloadConnectedDevices =
     const authorizedDevices: AuthorizedDevice[] = recognisedDevices
       .filter((_, i) => protocolVersions[i] !== -1)
       .map((device, idx) => {
-        const {path, productId, vendorId, productName} = device;
+        const {
+          path,
+          productId,
+          vendorId,
+          productName,
+          serialNumber,
+          manufacturer,
+        } = device;
         const protocol = protocolVersions[idx];
         return {
           path,
@@ -202,6 +218,8 @@ export const reloadConnectedDevices =
           vendorId,
           protocol,
           productName,
+          serialNumber,
+          manufacturer,
           hasResolvedDefinition: false,
           requiredDefinitionVersion: protocol >= 11 ? 'v3' : 'v2',
           vendorProductId: getVendorProductId(
@@ -252,9 +270,16 @@ export const reloadConnectedDevices =
       (!selectedDevicePath || !connectedDevices[selectedDevicePath]) &&
       validDevicesArr.length > 0
     ) {
-      const firstConnectedDevice = validDevicesArr[0][1];
+      const preferredDeviceId = getPreferredDeviceId();
+      const preferredDevice = preferredDeviceId
+        ? validDevicesArr.find(
+            ([, device]) =>
+              getDeviceFingerprint(device) === preferredDeviceId,
+          )?.[1]
+        : undefined;
+      const nextDevice = preferredDevice || validDevicesArr[0][1];
 
-      dispatch(selectConnectedDevice(firstConnectedDevice));
+      dispatch(selectConnectedDevice(nextDevice));
     } else if (validDevicesArr.length === 0) {
       dispatch(selectDevice(null));
       dispatch(setForceAuthorize(true));

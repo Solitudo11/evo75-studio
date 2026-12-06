@@ -12,10 +12,15 @@ import {
 } from 'src/store/definitionsSlice';
 import {
   getConnectedDevices,
+  getSelectedConnectedDevice,
   getSelectedDevicePath,
 } from 'src/store/devicesSlice';
 import {selectConnectedDeviceByPath} from 'src/store/devicesThunks';
 import {isElectron} from 'src/utils/running-context';
+import {
+  getDeviceFingerprint,
+  useDeviceRegistry,
+} from 'src/utils/device-registry';
 import {useTranslation} from 'react-i18next';
 import {
   getConnectedDefinitionNames,
@@ -177,13 +182,26 @@ export const Badge = () => {
   );
   const connectedDevices = useAppSelector(getConnectedDevices);
   const selectedPath = useAppSelector(getSelectedDevicePath);
+  const selectedDevice = useAppSelector(getSelectedConnectedDevice);
+  const registry = useDeviceRegistry();
   const [showList, setShowList] = useState(false);
+
+  const selectedDeviceRecord = selectedDevice
+    ? registry.devices.find(
+        (record) => record.id === getDeviceFingerprint(selectedDevice),
+      )
+    : undefined;
+  const selectedDisplayName =
+    selectedDeviceRecord?.customName || selectedDefinitionName;
 
   const connectedKeyboardDefinitions: ConnectedKeyboardDefinition[] = useMemo(
     () =>
       Object.entries(connectedDevices)
         .map<ConnectedKeyboardDefinition>(([path, device]) => {
           const connectedDevice = device as ConnectedDevice;
+          const record = registry.devices.find(
+            (item) => item.id === getDeviceFingerprint(connectedDevice),
+          );
 
           return [
             path,
@@ -191,11 +209,16 @@ export const Badge = () => {
               definitions[connectedDevice.vendorProductId][
                 connectedDevice.requiredDefinitionVersion
               ],
-            getConnectedDefinitionName(connectedDevice),
+            record?.customName || getConnectedDefinitionName(connectedDevice),
           ];
         })
         .filter((i) => i[1]),
-    [connectedDevices, definitions, getConnectedDefinitionName],
+    [
+      connectedDevices,
+      definitions,
+      getConnectedDefinitionName,
+      registry.devices,
+    ],
   );
 
   if (!selectedDefinition || !selectedPath) {
@@ -208,7 +231,7 @@ export const Badge = () => {
         onClick={() => setShowList(!showList)}
         title={t('Select keyboard')}
       >
-        {selectedDefinitionName}
+        {selectedDisplayName}
 
         <FontAwesomeIcon
           icon={faAngleDown}

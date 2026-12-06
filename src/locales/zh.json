@@ -496,5 +496,12 @@
   "Toggle theme": "切换主题",
   "Control center": "控制台",
   "Colorway": "键盘配色",
-  "Keyboard colorway": "键盘配色"
+  "Keyboard colorway": "键盘配色",
+  "Name your keyboard": "给你的键盘起个名字",
+  "Name this keyboard so you can find it next time.": "起一个名字，方便下次认出这把键盘。",
+  "Keyboard name": "键盘名称",
+  "Save name": "保存名称",
+  "Later": "稍后",
+  "Got it": "知道了",
+  "2.4G connection only supports normal typing. Remapping, macros, lighting and profiles require a USB cable.": "2.4G 模式下只能进行日常打字；改键、编辑宏、调节灯效和保存配置方案需要连接 USB 有线。"
 }

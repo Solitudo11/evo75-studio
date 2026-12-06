@@ -48,6 +48,8 @@ export class TauriHIDDevice {
   vendorId: number;
   productId: number;
   productName: string;
+  serialNumber?: string;
+  manufacturer?: string;
   collections: {usagePage: number; usage: number}[];
   path: string;
   opened = false;
@@ -57,6 +59,8 @@ export class TauriHIDDevice {
     this.vendorId = info.vendorId;
     this.productId = info.productId;
     this.productName = info.productName || `HID ${info.vendorId.toString(16)}:${info.productId.toString(16)}`;
+    this.serialNumber = info.serialNumber;
+    this.manufacturer = info.manufacturer;
     this.collections = [{usagePage: info.usagePage, usage: info.usage}];
     this.path = info.path;
   }

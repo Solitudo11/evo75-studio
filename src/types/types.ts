@@ -26,6 +26,8 @@ export type DeviceInfo = {
   vendorId: number;
   productId: number;
   productName: string;
+  serialNumber?: string;
+  manufacturer?: string;
   protocol?: number;
 };
 
